@@ -2,16 +2,23 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAuthorized } from "@/lib/adminAuth";
 import {
   backupToGitHub,
+  checkBackupToken,
   collectBackup,
   githubBackupEnabled,
   restoreArchive,
   restoreFromGitHub,
 } from "@/lib/backup";
 
-/* ── GET /api/admin/backup — download full JSON snapshot ──── */
+/* ── GET /api/admin/backup — token health (?check=1) or JSON snapshot ── */
 export async function GET(req: NextRequest) {
   if (!isAuthorized(req)) {
     return NextResponse.json({ error: "nao autorizado" }, { status: 401 });
+  }
+
+  /* lightweight token-health probe for the admin status indicator */
+  if (req.nextUrl.searchParams.get("check")) {
+    const status = await checkBackupToken();
+    return NextResponse.json(status, { headers: { "Cache-Control": "no-store" } });
   }
 
   const payload = await collectBackup();

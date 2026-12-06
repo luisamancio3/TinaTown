@@ -5,6 +5,17 @@ import { backupToGitHub } from "@/lib/backup";
 
 const MAX_CHARACTERS = 50;
 
+/* Best-effort snapshot: the character is already safe in Redis + the
+   archive hash, so a failed/expired GitHub backup must never turn a
+   successful save into an error. Bounded inside backupToGitHub. */
+async function tryBackup(): Promise<void> {
+  try {
+    await backupToGitHub();
+  } catch {
+    /* ignore — data is already persisted in Redis */
+  }
+}
+
 type CharacterData = {
   name: string;
   style: string;
@@ -87,7 +98,7 @@ export async function POST(req: NextRequest) {
           { status: 503 },
         );
       }
-      await backupToGitHub();
+      await tryBackup();
       return NextResponse.json({ ok: true, action: "removed" });
     }
 
@@ -160,8 +171,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    /* keep the GitHub snapshot fresh (no-op if token not configured) */
-    await backupToGitHub();
+    /* keep the GitHub snapshot fresh (best-effort; never blocks the save) */
+    await tryBackup();
 
     return NextResponse.json({ ok: true, action: "approved" });
   } catch {

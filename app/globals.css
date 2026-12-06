@@ -1253,6 +1253,49 @@ input {
   font-weight: 600;
 }
 
+.admin-token-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  margin-bottom: 0.8rem;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.admin-token-status__dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.admin-token-status--ok {
+  background: rgba(59, 224, 126, 0.1);
+  color: #3be07e;
+}
+.admin-token-status--ok .admin-token-status__dot {
+  background: #3be07e;
+}
+
+.admin-token-status--bad {
+  background: rgba(255, 95, 115, 0.12);
+  color: #ff8a97;
+}
+.admin-token-status--bad .admin-token-status__dot {
+  background: var(--danger);
+}
+
+.admin-token-status--off {
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--muted);
+}
+.admin-token-status--off .admin-token-status__dot {
+  background: var(--muted);
+}
+
 .admin-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
