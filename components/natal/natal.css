@@ -4,7 +4,8 @@
    red, green and snow.
    ══════════════════════════════════════════════════════════ */
 
-.natal-page {
+/* on :root (not .natal-page) so the homepage banner gets them too */
+:root {
   --xmas-red: #e53950;
   --xmas-red-dark: #b8283c;
   --xmas-green: #2e9e6a;
@@ -215,6 +216,17 @@
   align-items: center;
   gap: 0.5rem;
   font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.natal-banner__clockwrap {
+  display: grid;
+  justify-items: center;
+  gap: 0.3rem;
+}
+
+.natal-banner__clocklabel {
+  font-size: 0.7rem;
   color: var(--muted);
 }
 
