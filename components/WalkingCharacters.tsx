@@ -4,6 +4,7 @@ import { forwardRef, useEffect, useState } from "react";
 import { Press_Start_2P } from "next/font/google";
 import {
   deriveCharacterColors,
+  TINA_HAIR,
   type HumanColors,
   type CharacterStyle,
   type HairStyle,
@@ -18,13 +19,13 @@ const CAT_H = 6;
 const HUMAN_W = 7;
 const HUMAN_H = 10;
 
-/* ── default Fruttinha colors (matches original hardcoded values) ── */
+/* ── default Fruttinha colors ── */
 const DEFAULT_HUMAN_COLORS: HumanColors = {
   skin: "#fef5f0",
   skinShadow: "#f5e4da",
-  hair: "#141418",
-  hairDark: "#0a0a0e",
-  hairHighlight: "#2a2a32",
+  hair: TINA_HAIR.hair,
+  hairDark: TINA_HAIR.dark,
+  hairHighlight: TINA_HAIR.highlight,
   shirt: "#f0f0f5",
   shirtShadow: "#d2d2dc",
   pants: "#2d2d2d",

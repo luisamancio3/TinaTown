@@ -151,6 +151,13 @@ export function deriveCharacterColors(base: {
   };
 }
 
+/* ── Fruttinha's own hair (light red since the Christmas Frutthon) ── */
+export const TINA_HAIR = {
+  hair: "#e8735f",
+  dark: "#c4523f",
+  highlight: "#f6a08c",
+};
+
 /* ── preset swatch arrays (also serve as server-side whitelist) ── */
 
 export const SKIN_PRESETS = [

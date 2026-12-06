@@ -2,12 +2,12 @@ import { ClipsSection } from "@/components/ClipsSection";
 import { LiveCounters } from "@/components/LiveCounters";
 import { LiveStreamWidget } from "@/components/LiveStreamWidget";
 import { TownMap } from "@/components/TownMap";
-import { FrutthonBanner } from "@/components/FrutthonBanner";
+import { NatalBanner } from "@/components/natal/NatalBanner";
 
 export default function Home() {
   return (
     <main className="app-shell">
-      <FrutthonBanner />
+      <NatalBanner />
       <TownMap />
       <LiveStreamWidget />
       <div id="counters-panel">
