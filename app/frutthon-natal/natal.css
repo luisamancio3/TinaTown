@@ -1173,6 +1173,175 @@
   font-size: 0.88rem;
 }
 
+/* ── socials ─────────────────────────────────────────────── */
+.natal-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  padding: 0.6rem 0.8rem;
+  border-radius: 14px;
+  background: var(--panel);
+  border: 1px solid var(--panel-border);
+}
+
+.natal-topbar__brand {
+  font-size: 10px;
+  color: var(--snow);
+  text-shadow: 2px 2px 0 var(--xmas-red-dark);
+}
+
+.natal-socials {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.natal-social,
+.natal-watch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  text-decoration: none;
+  color: var(--snow);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  transition: transform 0.15s ease, background 0.15s ease, border-color 0.15s ease;
+}
+
+.natal-social {
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+}
+
+.natal-watch {
+  padding: 0 0.8rem;
+  height: 38px;
+  font-size: 0.82rem;
+  font-weight: 800;
+}
+
+.natal-social:hover,
+.natal-watch:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.natal-watch--twitch:hover { border-color: #9146ff; }
+.natal-watch--kick:hover { border-color: #53fc18; }
+
+.natal-social__icon {
+  image-rendering: pixelated;
+  flex-shrink: 0;
+}
+
+/* ── countdown gate (covers the site until the start) ───── */
+.natal-gate {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* centered with auto margins on the content, which (unlike
+     justify-content:center) never clips the top on short screens */
+  overflow-y: auto;
+  background: radial-gradient(circle at 50% 35%, #2a1e4a 0%, #120d22 55%, #07050d 100%);
+  transition: opacity 1.4s ease, transform 1.4s ease;
+}
+
+.natal-gate--revealing {
+  opacity: 0;
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.natal-gate__content {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  justify-items: center;
+  gap: 0.9rem;
+  text-align: center;
+  /* auto margins: centered when there's room, and the bottom one pushes
+     the snowy scene to the floor; on short screens they collapse to 0
+     and the gate scrolls instead of overlapping */
+  margin: auto 0;
+  padding: 2.4rem 1rem 1.5rem;
+}
+
+.natal-gate__title {
+  font-size: clamp(3rem, 9vw, 5.6rem);
+}
+
+.natal-gate__label {
+  margin-top: 0.6rem;
+  font-size: 9px;
+  color: var(--gold);
+}
+
+.natal-gate__clock {
+  font-size: clamp(26px, 7vw, 72px);
+}
+
+.natal-gate__when {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-bottom: 0.6rem;
+}
+
+.natal-gate__scene {
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+  margin-bottom: -14px;
+}
+
+.natal-gate__tina .walking-char__sprite--human {
+  width: 60px;
+}
+
+.natal-gate__gifts {
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  margin-right: -8px;
+}
+
+.natal-gate__ground {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  height: 40px;
+  z-index: 1;
+  background: var(--snow);
+  box-shadow: inset 0 7px 0 #e2def5;
+  border-radius: 50% 50% 0 0 / 22px 22px 0 0;
+}
+
+.natal-gate__proto {
+  position: relative;
+  z-index: 4;
+  margin-bottom: 0.4rem;
+  font-size: 7px;
+  color: #1a1420;
+  background: var(--gold);
+  padding: 6px 8px;
+  border-radius: 6px;
+}
+
+.natal-gate__proto a {
+  color: #1a1420;
+}
+
 /* ── responsive ──────────────────────────────────────────── */
 @media (max-width: 860px) {
   .natal-hero__grid,

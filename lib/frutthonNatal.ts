@@ -20,6 +20,11 @@ export type AgendaEvent = {
 /** Day #1 of the subathon */
 export const NATAL_START = "2026-12-15";
 
+/** until this moment the site shows only the countdown gate
+    (fixed to Brasília time so every viewer flips at the same instant) */
+export const NATAL_REVEAL_AT = "2026-12-15T21:00:00-03:00";
+export const NATAL_REVEAL_LABEL = "15/12 · 21h (horário de Brasília)";
+
 export const NATAL_AGENDA: AgendaEvent[] = [
   { day: 3, date: "2026-12-17", status: "open", title: "Repo com o chat", category: "Games", guests: "Chat" },
   { day: 5, date: "2026-12-19", status: "open", title: "Airbnb no RJ + convidados", category: "IRL" },

@@ -21,6 +21,7 @@ import {
 import { useRecords, type CharacterRecord } from "@/lib/useRecords";
 import {
   deriveCharacterColors,
+  TINA_HAIR,
   type HumanColors,
   type HairStyle,
   type Accessory,
@@ -597,7 +598,7 @@ export function TownMap() {
   const population = 3 + (approvedCount ?? 0);
 
   const audience: AudienceMember[] = [
-    { id: "aud-tina", hair: "#141418", skin: "#fef5f0" },
+    { id: "aud-tina", hair: TINA_HAIR.hair, skin: "#fef5f0" },
     { id: "aud-yuri", hair: "#f5f5f5", skin: "#e8e8e8" },
     { id: "aud-safira", hair: "#f5f5f5", skin: "#e8e8e8" },
     ...userChars.map((ch) => ({ id: `aud-${ch.id}`, hair: ch.hair, skin: ch.skin })),
@@ -743,7 +744,7 @@ export function TownMap() {
                 >
                   AO VIVO
                 </text>
-                <rect x="570" y="300" width="60" height="18" fill="#141418" />
+                <rect x="570" y="300" width="60" height="18" fill={TINA_HAIR.hair} />
                 <rect x="578" y="318" width="44" height="26" fill="#fef5f0" />
                 <rect x="588" y="326" width="5" height="5" fill="#2d6b3f" />
                 <rect x="604" y="326" width="5" height="5" fill="#2d6b3f" />
@@ -794,7 +795,7 @@ export function TownMap() {
               ))}
               <rect x="794" y="410" width="56" height="72" fill="#17131f" stroke="#943a5e" strokeWidth="2" />
               <rect x="802" y="418" width="40" height="42" fill="#6132c4" />
-              <rect x="814" y="430" width="16" height="10" fill="#141418" />
+              <rect x="814" y="430" width="16" height="10" fill={TINA_HAIR.hair} />
               <rect x="816" y="440" width="12" height="8" fill="#fef5f0" />
               <rect x="870" y="410" width="56" height="72" fill="#17131f" stroke="#943a5e" strokeWidth="2" />
               <rect x="878" y="418" width="40" height="42" fill="#1a5c38" />

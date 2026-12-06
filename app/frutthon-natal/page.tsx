@@ -6,6 +6,8 @@ import { NatalAdvent } from "@/components/natal/NatalAdvent";
 import { NatalCalculator } from "@/components/natal/NatalCalculator";
 import { NatalAgenda } from "@/components/natal/NatalAgenda";
 import { NatalCitizens } from "@/components/natal/NatalCitizens";
+import { NatalGate } from "@/components/natal/NatalGate";
+import { NatalSocials } from "@/components/natal/NatalSocials";
 import "./natal.css";
 
 const pixelFont = Press_Start_2P({ weight: "400", subsets: ["latin"], display: "swap" });
@@ -19,8 +21,16 @@ export const metadata: Metadata = {
 export default function FrutthonNatalPrototype() {
   return (
     <main className="app-shell natal-page">
+      {/* covers everything until the Frutthon starts */}
+      <NatalGate />
+
       <div className={`natal-proto ${pixelFont.className}`}>
         PROTÓTIPO · DADOS DE EXEMPLO · O TIMER SIMULA PRESENTES CHEGANDO
+      </div>
+
+      <div className="natal-topbar">
+        <span className={`natal-topbar__brand ${pixelFont.className}`}>FRUTTHON DE NATAL</span>
+        <NatalSocials compact />
       </div>
 
       <div className="natal-preview">
