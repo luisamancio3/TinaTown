@@ -36,6 +36,27 @@ export function githubBackupEnabled(): boolean {
   return backupConfig() !== null;
 }
 
+/* Bounded fetch so a slow/hanging GitHub can never stall a serverless
+   function (and, with it, a character approval). */
+async function ghFetch(url: string, init: RequestInit, timeoutMs = 6000): Promise<Response> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...init, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/* Clear, actionable reason for a GitHub HTTP status. */
+function githubReason(status: number): string {
+  if (status === 401 || status === 403) {
+    return "token do GitHub expirado ou invalido — gere um novo e atualize na Vercel";
+  }
+  if (status === 404) return "repo ou branch do backup nao encontrado";
+  return `github respondeu ${status}`;
+}
+
 /* keys are hashed: the snapshot is committed to a public repo, and raw
    clientIds are ownership secrets (they allow editing/deleting) */
 function flatToRecord(flat: string[]): Record<string, string> {
@@ -60,6 +81,42 @@ export async function collectBackup(): Promise<BackupPayload | null> {
   };
 }
 
+/* Cheap check of whether the configured token can reach the repo.
+   Returns {configured:false} when no token is set. Never throws. */
+export async function checkBackupToken(): Promise<{
+  configured: boolean;
+  ok: boolean;
+  reason?: string;
+}> {
+  const cfg = backupConfig();
+  if (!cfg) return { configured: false, ok: false, reason: "GITHUB_BACKUP_TOKEN nao configurado" };
+
+  try {
+    const res = await ghFetch(
+      `https://api.github.com/repos/${cfg.repo}/contents/${BACKUP_PATH}?ref=${cfg.branch}`,
+      {
+        headers: {
+          Authorization: `Bearer ${cfg.token}`,
+          Accept: "application/vnd.github+json",
+          "User-Agent": "tinatown-backup",
+        },
+        cache: "no-store",
+      },
+      4000,
+    );
+    /* 200 = fine, 404 = auth fine but file not created yet */
+    if (res.ok || res.status === 404) return { configured: true, ok: true };
+    return { configured: true, ok: false, reason: githubReason(res.status) };
+  } catch (err) {
+    const aborted = err instanceof Error && err.name === "AbortError";
+    return {
+      configured: true,
+      ok: false,
+      reason: aborted ? "GitHub demorou demais para responder" : "erro de rede ao checar token",
+    };
+  }
+}
+
 /** Commit the snapshot to the repo. Never throws. */
 export async function backupToGitHub(): Promise<{ ok: boolean; reason?: string }> {
   const cfg = backupConfig();
@@ -79,14 +136,18 @@ export async function backupToGitHub(): Promise<{ ok: boolean; reason?: string }
   try {
     /* current sha is required to update an existing file */
     let sha: string | undefined;
-    const current = await fetch(`${api}?ref=${cfg.branch}`, { headers, cache: "no-store" });
+    const current = await ghFetch(`${api}?ref=${cfg.branch}`, { headers, cache: "no-store" });
     if (current.ok) {
       const json = (await current.json()) as { sha?: string };
       sha = json.sha;
+    } else if (current.status === 401 || current.status === 403) {
+      /* a dead token will only fail the PUT too — stop early with a clear reason */
+      return { ok: false, reason: githubReason(current.status) };
     }
+    /* 404 here just means the file doesn't exist yet (first backup) */
 
     const content = Buffer.from(JSON.stringify(payload, null, 2)).toString("base64");
-    const res = await fetch(api, {
+    const res = await ghFetch(api, {
       method: "PUT",
       headers,
       body: JSON.stringify({
@@ -97,10 +158,11 @@ export async function backupToGitHub(): Promise<{ ok: boolean; reason?: string }
       }),
     });
 
-    if (!res.ok) return { ok: false, reason: `github respondeu ${res.status}` };
+    if (!res.ok) return { ok: false, reason: githubReason(res.status) };
     return { ok: true };
-  } catch {
-    return { ok: false, reason: "erro de rede ao salvar backup" };
+  } catch (err) {
+    const aborted = err instanceof Error && err.name === "AbortError";
+    return { ok: false, reason: aborted ? "GitHub demorou demais para responder" : "erro de rede ao salvar backup" };
   }
 }
 

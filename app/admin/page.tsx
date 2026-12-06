@@ -106,6 +106,11 @@ export default function AdminPage() {
   const [error, setError] = useState("");
   const [backupMsg, setBackupMsg] = useState("");
   const [backupBusy, setBackupBusy] = useState(false);
+  const [tokenStatus, setTokenStatus] = useState<{
+    configured: boolean;
+    ok: boolean;
+    reason?: string;
+  } | null>(null);
 
   /* restore secret from sessionStorage */
   useEffect(() => {
@@ -138,10 +143,25 @@ export default function AdminPage() {
     }
   }, []);
 
+  const checkToken = useCallback(async (token: string) => {
+    try {
+      const res = await fetch("/api/admin/backup?check=1", {
+        headers: { Authorization: `Bearer ${token}` },
+      });
+      if (!res.ok) return;
+      setTokenStatus(await res.json());
+    } catch {
+      /* status indicator is best-effort */
+    }
+  }, []);
+
   /* auto-fetch when secret is set */
   useEffect(() => {
-    if (secret) fetchAll(secret);
-  }, [secret, fetchAll]);
+    if (secret) {
+      fetchAll(secret);
+      checkToken(secret);
+    }
+  }, [secret, fetchAll, checkToken]);
 
   function handleLogin(e: React.FormEvent) {
     e.preventDefault();
@@ -233,6 +253,7 @@ export default function AdminPage() {
       }
       if (action === "backup-now") {
         setBackupMsg("Backup salvo no GitHub");
+        checkToken(secret);
       } else {
         setBackupMsg(`Restaurados: ${data.restored ?? 0} personagens`);
         fetchAll(secret);
@@ -308,6 +329,22 @@ export default function AdminPage() {
             Aprovados ({approved.length})
           </button>
         </div>
+
+        {/* token health indicator */}
+        {tokenStatus && (
+          <div
+            className={`admin-token-status admin-token-status--${
+              !tokenStatus.configured ? "off" : tokenStatus.ok ? "ok" : "bad"
+            }`}
+          >
+            <span className="admin-token-status__dot" aria-hidden="true" />
+            {!tokenStatus.configured
+              ? "Backup GitHub desligado (sem token configurado)"
+              : tokenStatus.ok
+                ? "Backup GitHub ativo — token válido"
+                : `Backup GitHub com problema: ${tokenStatus.reason}`}
+          </div>
+        )}
 
         {/* backup toolbar */}
         <div className="admin-backup">
