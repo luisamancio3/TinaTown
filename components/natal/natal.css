@@ -13,27 +13,6 @@
   --snow: #f2f0ff;
 }
 
-/* prototype strip */
-.natal-proto {
-  font-size: 8px;
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: #1a1420;
-  background: repeating-linear-gradient(45deg, var(--gold) 0 14px, #ffe9a3 14px 28px);
-  padding: 0.55rem 0.8rem;
-  border-radius: 10px;
-}
-
-.natal-preview {
-  display: grid;
-  gap: 0.45rem;
-}
-
-.natal-preview__label {
-  font-size: 0.78rem;
-  color: var(--muted);
-}
-
 /* ── shared bits ─────────────────────────────────────────── */
 .natal-label {
   font-size: 8px;
@@ -1337,21 +1316,6 @@
   background: var(--snow);
   box-shadow: inset 0 7px 0 #e2def5;
   border-radius: 50% 50% 0 0 / 22px 22px 0 0;
-}
-
-.natal-gate__proto {
-  position: relative;
-  z-index: 4;
-  margin-bottom: 0.4rem;
-  font-size: 7px;
-  color: #1a1420;
-  background: var(--gold);
-  padding: 6px 8px;
-  border-radius: 6px;
-}
-
-.natal-gate__proto a {
-  color: #1a1420;
 }
 
 /* ── responsive ──────────────────────────────────────────── */

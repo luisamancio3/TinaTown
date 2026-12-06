@@ -24,10 +24,6 @@ export default function FrutthonPage() {
       {/* covers everything until the Frutthon starts */}
       <NatalGate />
 
-      <div className={`natal-proto ${pixelFont.className}`}>
-        PROTÓTIPO · DADOS DE EXEMPLO · O TIMER SIMULA PRESENTES CHEGANDO
-      </div>
-
       <div className="natal-topbar">
         <span className={`natal-topbar__brand ${pixelFont.className}`}>FRUTTHON DE NATAL</span>
         <NatalSocials compact />

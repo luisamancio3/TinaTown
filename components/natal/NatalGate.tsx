@@ -27,8 +27,12 @@ export function NatalGate() {
   const [frame, setFrame] = useState<0 | 1>(0);
 
   useEffect(() => {
-    /* PROTOTYPE: ?gate=off skips it, ?gate=10 opens it in 10 seconds */
-    const param = new URLSearchParams(window.location.search).get("gate");
+    /* local testing only: ?gate=off skips it, ?gate=10 opens it in 10s.
+       Ignored in production so nobody can skip the countdown. */
+    const param =
+      process.env.NODE_ENV !== "production"
+        ? new URLSearchParams(window.location.search).get("gate")
+        : null;
     let t = target;
     if (param === "off") t = 0;
     else if (param && /^\d+$/.test(param)) t = Date.now() + Number(param) * 1000;
@@ -92,9 +96,6 @@ export function NatalGate() {
       <Snow flakes={70} />
 
       <div className="natal-gate__content">
-        <div className={`natal-gate__proto ${pixelFont.className}`}>
-          PROTÓTIPO · <a href="?gate=10">ver a abertura em 10s</a> · <a href="?gate=off">pular</a>
-        </div>
         <span className={`natal-kicker ${pixelFont.className}`}>LIVE MARATONA · EDIÇÃO DE NATAL</span>
         <h1 className="natal-title natal-gate__title">
           Frutthon
