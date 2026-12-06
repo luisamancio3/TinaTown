@@ -27,7 +27,7 @@ export const NATAL_REVEAL_LABEL = "15/12 · 21h (horário de Brasília)";
 
 export const NATAL_AGENDA: AgendaEvent[] = [
   { day: 3, date: "2026-12-17", status: "open", title: "Repo com o chat", category: "Games", guests: "Chat" },
-  { day: 5, date: "2026-12-19", status: "open", title: "Airbnb no RJ + convidados", category: "IRL" },
+  { day: 5, date: "2026-12-19", status: "open", title: "IRL COM O CHAT", category: "IRL" },
   {
     day: 11,
     date: "2026-12-25",
