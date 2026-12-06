@@ -11,12 +11,11 @@ import "@/components/natal/natal.css";
 
 const pixelFont = Press_Start_2P({ weight: "400", subsets: ["latin"], display: "swap" });
 
-/* still sample data (lib/frutthonNatal.ts) until the live source is
-   wired in — kept out of search engines until then */
+/* also served at "/" while the countdown lock is on (see middleware.ts),
+   so it must stay indexable */
 export const metadata: Metadata = {
   title: "Frutthon de Natal",
   description: "A subathon de Natal da Fruttinha: timer ao vivo, metas, calculadora e agenda",
-  robots: { index: false, follow: false },
 };
 
 export default function FrutthonPage() {
