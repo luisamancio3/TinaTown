@@ -1,0 +1,1240 @@
+/* ══════════════════════════════════════════════════════════
+   Frutthon de Natal — PROTOTYPE styles
+   TinaTown palette (purple / pink / teal / gold) + Christmas
+   red, green and snow.
+   ══════════════════════════════════════════════════════════ */
+
+.natal-page {
+  --xmas-red: #e53950;
+  --xmas-red-dark: #b8283c;
+  --xmas-green: #2e9e6a;
+  --gold: #ffd95e;
+  --snow: #f2f0ff;
+}
+
+/* prototype strip */
+.natal-proto {
+  font-size: 8px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  color: #1a1420;
+  background: repeating-linear-gradient(45deg, var(--gold) 0 14px, #ffe9a3 14px 28px);
+  padding: 0.55rem 0.8rem;
+  border-radius: 10px;
+}
+
+.natal-preview {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.natal-preview__label {
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+/* ── shared bits ─────────────────────────────────────────── */
+.natal-label {
+  font-size: 8px;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+}
+
+.natal-heading,
+.panel__head .natal-heading {
+  font-size: 11px;
+  line-height: 1.5;
+  margin: 0;
+  color: var(--snow);
+  text-shadow: 2px 2px 0 var(--xmas-red-dark);
+}
+
+.natal-panel {
+  position: relative;
+}
+
+.natal-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 8px;
+  color: #fff;
+  background: rgba(229, 57, 80, 0.2);
+  border: 1px solid rgba(229, 57, 80, 0.55);
+  padding: 5px 9px;
+  border-radius: 999px;
+}
+
+.natal-live__dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--xmas-red);
+  box-shadow: 0 0 0 0 rgba(229, 57, 80, 0.7);
+  animation: natal-pulse 1.6s ease-out infinite;
+}
+
+@keyframes natal-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(229, 57, 80, 0.7); }
+  100% { box-shadow: 0 0 0 9px rgba(229, 57, 80, 0); }
+}
+
+.natal-bar {
+  display: block;
+  height: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+  margin-top: 6px;
+}
+
+.natal-bar--wide {
+  height: 8px;
+}
+
+.natal-bar__fill {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--xmas-red) 0 6px,
+    var(--snow) 6px 12px
+  );
+}
+
+.natal-btn {
+  justify-self: start;
+  cursor: pointer;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--panel-border);
+  border-radius: 10px;
+  padding: 0.5rem 0.85rem;
+}
+
+.natal-btn:hover {
+  background: rgba(229, 57, 80, 0.25);
+  border-color: rgba(229, 57, 80, 0.6);
+}
+
+/* string lights */
+.natal-lights {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 26px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.natal-lights__bulb {
+  animation: natal-bulb 1.8s steps(1) infinite;
+}
+.natal-lights__bulb--1 { animation-delay: 0.6s; }
+.natal-lights__bulb--2 { animation-delay: 1.2s; }
+
+@keyframes natal-bulb {
+  0%, 100% { opacity: 1; filter: drop-shadow(0 0 5px currentColor); }
+  50% { opacity: 0.35; }
+}
+
+/* snow */
+.natal-snow {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.natal-snow__flake {
+  position: absolute;
+  top: -6px;
+  background: var(--snow);
+  opacity: 0.85;
+  animation-name: natal-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+@keyframes natal-fall {
+  0% { transform: translate(0, -10px); }
+  50% { transform: translate(14px, 50vh); }
+  100% { transform: translate(-6px, 110vh); }
+}
+
+/* ── homepage banner preview ─────────────────────────────── */
+.natal-banner {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: var(--text);
+  border-radius: 18px;
+  border: 2px solid rgba(229, 57, 80, 0.55);
+  background:
+    radial-gradient(circle at 12% 120%, rgba(46, 158, 106, 0.35), transparent 50%),
+    radial-gradient(circle at 90% -20%, rgba(229, 57, 80, 0.35), transparent 55%),
+    var(--panel);
+  padding: 1.7rem 1.1rem 1rem;
+  overflow: hidden;
+  transition: transform 0.18s ease, border-color 0.18s ease;
+}
+
+.natal-banner:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+
+.natal-banner__row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.natal-banner__text {
+  display: grid;
+  gap: 0.45rem;
+  flex: 1;
+  min-width: 200px;
+}
+
+.natal-banner__sign {
+  font-size: 13px;
+  color: var(--snow);
+  text-shadow: 2px 2px 0 var(--xmas-red-dark);
+}
+
+.natal-banner__sub {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.natal-banner__clock {
+  font-size: 16px;
+  color: var(--gold);
+  background: #0a0812;
+  border: 2px solid #2a2338;
+  border-radius: 8px;
+  padding: 0.6rem 0.7rem;
+  text-shadow: 0 0 8px rgba(255, 217, 94, 0.55);
+}
+
+.natal-banner__cta {
+  font-weight: 800;
+  color: #1a1420;
+  background: var(--gold);
+  border-radius: 10px;
+  padding: 0.55rem 0.85rem;
+  white-space: nowrap;
+}
+
+/* ── hero ────────────────────────────────────────────────── */
+.natal-hero {
+  position: relative;
+  border-radius: 22px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  overflow: hidden;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.4);
+  scroll-margin-top: 1rem;
+}
+
+.natal-hero__grid {
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+}
+
+.natal-scene {
+  position: relative;
+  min-height: 360px;
+  background:
+    linear-gradient(to bottom, #151130 0%, #2a1e4a 62%, #3b2a5c 100%);
+  overflow: hidden;
+  border-right: 1px solid var(--panel-border);
+}
+
+.natal-scene::before {
+  /* moon */
+  content: "";
+  position: absolute;
+  top: 46px;
+  right: 34px;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #f2edd7;
+  box-shadow: 0 0 30px rgba(242, 237, 215, 0.35);
+}
+
+.natal-scene__title {
+  position: relative;
+  z-index: 2;
+  padding: 3rem 1.4rem 0;
+}
+
+.natal-kicker {
+  font-size: 7px;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+}
+
+.natal-title {
+  margin: 0.4rem 0 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-style: italic;
+  font-weight: 800;
+  font-size: clamp(2.6rem, 6vw, 4.2rem);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  color: var(--snow);
+  text-shadow: 3px 3px 0 var(--xmas-red-dark);
+}
+
+.natal-title__sub {
+  display: block;
+  margin-top: 0.7rem;
+  font-style: normal;
+  font-size: 14px;
+  letter-spacing: 0.12em;
+  color: var(--xmas-red);
+  text-shadow: 2px 2px 0 #0e0b17;
+}
+
+.natal-scene__ground {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 150px;
+  z-index: 2;
+}
+
+.natal-scene__ground::after {
+  /* snowbank */
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: var(--snow);
+  box-shadow: inset 0 6px 0 #e2def5;
+  border-radius: 60% 60% 0 0 / 18px 18px 0 0;
+}
+
+.natal-scene__tree {
+  position: absolute;
+  right: 26px;
+  bottom: 20px;
+  z-index: 1;
+}
+
+.natal-scene__gifts {
+  position: absolute;
+  right: 150px;
+  bottom: 22px;
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  z-index: 1;
+}
+
+.natal-scene__cast {
+  position: absolute;
+  left: 26px;
+  bottom: 24px;
+  display: flex;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 1;
+}
+
+.natal-sprite {
+  position: relative;
+  display: inline-flex;
+}
+
+.natal-sprite svg {
+  image-rendering: pixelated;
+}
+
+.natal-sprite--tina .walking-char__sprite--human {
+  width: 52px;
+  height: auto;
+}
+
+.natal-sprite--cat .walking-char__sprite--cat {
+  width: 30px;
+  height: auto;
+}
+
+.natal-sprite--flip {
+  transform: scaleX(-1);
+}
+
+/* Santa hat overlays the PixelHuman (same 28x40 viewBox) */
+.natal-hat {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 28 / 40;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.natal-tree--lit .natal-tree__ornament {
+  animation: natal-ornament 1.4s steps(1) infinite;
+}
+.natal-tree--lit .natal-tree__ornament--1 { animation-delay: 0.45s; }
+.natal-tree--lit .natal-tree__ornament--2 { animation-delay: 0.9s; }
+
+@keyframes natal-ornament {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+
+/* timer side */
+.natal-timer {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 1rem;
+  padding: 2.4rem 1.4rem 1.4rem;
+}
+
+.natal-timer__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.natal-digits {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.natal-digit {
+  display: grid;
+  justify-items: center;
+  gap: 0.5rem;
+  padding: 0.9rem 0.3rem 0.7rem;
+  background: #0a0812;
+  border: 2px solid #2a2338;
+  border-radius: 10px;
+  box-shadow: inset 0 0 18px rgba(229, 57, 80, 0.12);
+}
+
+.natal-digit__value {
+  font-size: clamp(20px, 3.2vw, 30px);
+  color: var(--snow);
+  text-shadow: 0 0 10px rgba(242, 240, 255, 0.45);
+}
+
+.natal-digit__label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.natal-pop {
+  position: absolute;
+  right: 6px;
+  top: -16px;
+  font-size: 9px;
+  color: #1a1420;
+  background: var(--gold);
+  border-radius: 6px;
+  padding: 5px 8px;
+  box-shadow: 2px 2px 0 var(--xmas-red-dark);
+  animation: natal-pop 2.6s ease forwards;
+  z-index: 3;
+}
+
+@keyframes natal-pop {
+  0% { opacity: 0; transform: translateY(10px) scale(0.9); }
+  12% { opacity: 1; transform: translateY(0) scale(1); }
+  80% { opacity: 1; transform: translateY(-6px); }
+  100% { opacity: 0; transform: translateY(-16px); }
+}
+
+.natal-stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.6rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--panel-border);
+}
+
+.natal-stat {
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+}
+
+.natal-stat strong {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.natal-stat__label {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.natal-stat__sub {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* focus mode */
+.natal-focus {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1rem;
+  background: radial-gradient(circle at 50% 40%, #2a1e4a, #07050d 70%);
+}
+
+.natal-focus__close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  z-index: 3;
+  font-size: 9px;
+  color: var(--text);
+  background: rgba(14, 11, 23, 0.8);
+  border: 1px solid var(--panel-border);
+  border-radius: 999px;
+  padding: 9px 13px;
+  cursor: pointer;
+}
+
+.natal-focus__clock {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  font-size: clamp(30px, 8vw, 84px);
+  color: var(--snow);
+  text-shadow: 0 0 22px rgba(242, 240, 255, 0.5), 4px 4px 0 var(--xmas-red-dark);
+}
+
+.natal-focus__unit-wrap {
+  display: flex;
+  align-items: flex-start;
+}
+
+.natal-focus__unit {
+  display: grid;
+  justify-items: center;
+  gap: 0.6rem;
+}
+
+.natal-focus__label {
+  font-size: 0.85rem;
+  color: var(--muted);
+  text-shadow: none;
+}
+
+.natal-focus__sep {
+  color: var(--xmas-red);
+  margin: 0 0.15em;
+}
+
+.natal-pop--focus {
+  position: static;
+  font-size: 12px;
+}
+
+/* sub navigation */
+.natal-subnav {
+  position: sticky;
+  top: 0.6rem;
+  z-index: 20;
+  justify-self: center;
+  display: flex;
+  gap: 0.35rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(14, 11, 23, 0.85);
+  border: 1px solid var(--panel-border);
+  backdrop-filter: blur(8px);
+}
+
+.natal-subnav a {
+  text-decoration: none;
+  color: var(--text);
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 0.4rem 0.85rem;
+  border-radius: 999px;
+}
+
+.natal-subnav a:hover {
+  background: rgba(229, 57, 80, 0.3);
+}
+
+#metas,
+#calculadora,
+#agenda {
+  scroll-margin-top: 4rem;
+}
+
+/* ── advent calendar ─────────────────────────────────────── */
+.natal-advent {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 0.75rem;
+}
+
+.natal-gift {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  text-align: center;
+  padding: 1rem 0.6rem 0.8rem;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.035);
+  transition: transform 0.18s ease;
+}
+
+.natal-gift:hover {
+  transform: translateY(-3px);
+}
+
+.natal-gift--open {
+  border-color: rgba(255, 217, 94, 0.35);
+  background: linear-gradient(to bottom, rgba(255, 217, 94, 0.1), rgba(255, 255, 255, 0.02));
+}
+
+.natal-gift--xmas {
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 22px rgba(255, 217, 94, 0.25);
+}
+
+.natal-gift--reinforced {
+  opacity: 0.75;
+}
+
+.natal-gift--next {
+  border: 2px dashed var(--xmas-red);
+  animation: natal-wiggle 2.4s ease-in-out infinite;
+}
+
+@keyframes natal-wiggle {
+  0%, 88%, 100% { transform: rotate(0); }
+  91% { transform: rotate(-2.5deg); }
+  94% { transform: rotate(2.5deg); }
+  97% { transform: rotate(-1.5deg); }
+}
+
+.natal-gift__flag {
+  position: absolute;
+  top: -9px;
+  font-size: 7px;
+  color: #fff;
+  background: var(--xmas-red);
+  border-radius: 6px;
+  padding: 4px 6px;
+}
+
+.natal-gift__art svg {
+  image-rendering: pixelated;
+}
+
+.natal-gift__day {
+  font-size: 7px;
+  color: var(--muted);
+}
+
+.natal-gift__title {
+  font-size: 0.88rem;
+  line-height: 1.25;
+}
+
+.natal-gift__title--secret {
+  color: var(--muted);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.natal-gift__meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.35rem;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.natal-tag {
+  font-weight: 800;
+}
+
+.natal-gift__note {
+  font-size: 0.7rem;
+  color: var(--gold);
+}
+
+.natal-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 0.9rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.natal-legend span {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.natal-legend__dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+}
+.natal-legend__dot--open { background: var(--gold); }
+.natal-legend__dot--locked { background: var(--xmas-red); }
+.natal-legend__dot--reinforced { background: #8f8aa3; }
+
+/* ── calculator ──────────────────────────────────────────── */
+.natal-calc {
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.9fr;
+  gap: 0.8rem;
+}
+
+.natal-calc__col {
+  display: grid;
+  gap: 0.6rem;
+  align-content: start;
+}
+
+.natal-platform {
+  font-size: 9px;
+  padding: 0.2rem 0;
+}
+
+.natal-calc__col--twitch .natal-platform { color: #a970ff; }
+.natal-calc__col--kick .natal-platform { color: #53fc18; }
+
+.natal-field {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.75rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.natal-field__label {
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.natal-field__hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.natal-field__row {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.3rem;
+}
+
+.natal-field__prefix {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.natal-field input {
+  min-width: 0;
+  flex: 1;
+  padding: 0.5rem 0.65rem;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.natal-field input:focus {
+  outline: none;
+  border-color: var(--xmas-red);
+}
+
+.natal-field__out {
+  min-width: 74px;
+  text-align: right;
+  font-size: 8px;
+  color: var(--gold);
+}
+
+.natal-calc__total {
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1rem;
+  border-radius: 14px;
+  border: 2px solid rgba(229, 57, 80, 0.45);
+  background:
+    radial-gradient(circle at 50% 0%, rgba(229, 57, 80, 0.22), transparent 70%),
+    rgba(10, 8, 18, 0.6);
+}
+
+.natal-calc__total-label {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.natal-calc__total-value {
+  font-size: clamp(14px, 2vw, 20px);
+  color: var(--gold);
+  text-shadow: 2px 2px 0 var(--xmas-red-dark);
+}
+
+.natal-calc__total-hint {
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+/* ── agenda ──────────────────────────────────────────────── */
+.natal-agenda {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.natal-agenda__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+}
+
+.natal-toggle {
+  display: flex;
+  gap: 0.3rem;
+  padding: 0.3rem;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--panel-border);
+}
+
+.natal-toggle button {
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--muted);
+  background: none;
+  border: none;
+  border-radius: 9px;
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+}
+
+.natal-toggle button.is-active {
+  color: var(--text);
+  background: rgba(229, 57, 80, 0.3);
+}
+
+.natal-agenda__grid {
+  display: grid;
+  grid-template-columns: 1fr 260px;
+  gap: 0.8rem;
+  align-items: start;
+}
+
+.natal-agenda__side {
+  display: grid;
+  gap: 0.8rem;
+}
+
+.natal-cal__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 0.8rem;
+}
+
+.natal-cal__month {
+  margin: 0.35rem 0 0;
+  font-size: 1.25rem;
+}
+
+.natal-cal__nav {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.natal-cal__nav button {
+  width: 32px;
+  height: 32px;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.natal-cal__nav button:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.natal-cal {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  border-top: 1px solid var(--panel-border);
+  border-left: 1px solid var(--panel-border);
+}
+
+.natal-cal__weekday {
+  font-size: 7px;
+  color: var(--muted);
+  text-align: center;
+  padding: 0.55rem 0;
+  border-right: 1px solid var(--panel-border);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.natal-cal__cell {
+  min-height: 78px;
+  display: grid;
+  align-content: start;
+  gap: 0.25rem;
+  padding: 0.35rem;
+  border-right: 1px solid var(--panel-border);
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.natal-cal__cell--empty {
+  background: rgba(0, 0, 0, 0.2);
+}
+
+.natal-cal__cell--today {
+  background: rgba(66, 217, 207, 0.08);
+  box-shadow: inset 0 0 0 1px rgba(66, 217, 207, 0.5);
+}
+
+.natal-cal__cell--xmas {
+  background: rgba(255, 217, 94, 0.08);
+}
+
+.natal-cal__num {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.natal-cal__star {
+  color: var(--gold);
+  margin-left: 0.3rem;
+}
+
+.natal-cal__start {
+  font-size: 0.65rem;
+  font-weight: 800;
+  color: var(--teal);
+}
+
+.natal-chip {
+  display: grid;
+  gap: 0.1rem;
+  padding: 0.3rem 0.35rem;
+  border-radius: 6px;
+  font-size: 0.66rem;
+  line-height: 1.2;
+  border: 1px solid transparent;
+}
+
+.natal-chip--open {
+  background: rgba(255, 217, 94, 0.12);
+  border-color: rgba(255, 217, 94, 0.4);
+}
+
+.natal-chip--locked {
+  background: rgba(229, 57, 80, 0.12);
+  border-color: rgba(229, 57, 80, 0.35);
+}
+
+.natal-chip--reinforced {
+  background: rgba(143, 138, 163, 0.12);
+  border-color: rgba(143, 138, 163, 0.35);
+}
+
+.natal-chip__day {
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.natal-chip__title {
+  color: var(--muted);
+}
+
+/* timeline */
+.natal-timeline {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+}
+
+.natal-timeline__row {
+  display: grid;
+  grid-template-columns: 56px 40px 1fr auto;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--panel-border);
+}
+
+.natal-timeline__row--reinforced {
+  opacity: 0.7;
+}
+
+.natal-timeline__date {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+.natal-timeline__icon svg {
+  image-rendering: pixelated;
+}
+
+.natal-timeline__body {
+  display: grid;
+  gap: 0.15rem;
+}
+
+.natal-timeline__body span {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.natal-timeline__status {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.natal-timeline__row--open .natal-timeline__status {
+  color: var(--gold);
+}
+
+/* side panels */
+.natal-side__big {
+  font-size: 26px;
+  color: var(--gold);
+  margin-top: 0.6rem;
+}
+
+.natal-side__big span {
+  font-size: 9px;
+  color: var(--muted);
+  margin-left: 0.3rem;
+}
+
+.natal-milestones {
+  list-style: none;
+  margin: 0.7rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.natal-milestones li {
+  display: grid;
+  grid-template-columns: 50px 1fr;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.natal-milestones li > span:last-child {
+  display: grid;
+  gap: 0.1rem;
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.natal-milestones strong {
+  color: var(--text);
+  font-size: 0.82rem;
+}
+
+.natal-milestones__date {
+  font-size: 8px;
+  color: var(--muted);
+}
+
+/* ── citizens of the town, in Santa hats ─────────────────── */
+.natal-citizens__hint {
+  margin: 0 0 0.8rem;
+  color: var(--muted);
+  font-size: 0.88rem;
+}
+
+.natal-citizens__stage {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #151130, #2a1e4a);
+  padding: 2.6rem 1rem 0;
+}
+
+.natal-citizens__row {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 1.3rem 1.6rem;
+  padding-bottom: 0.4rem;
+}
+
+.natal-citizens__ground {
+  margin: 0 -1rem;
+  height: 22px;
+  background: var(--snow);
+  box-shadow: inset 0 5px 0 #e2def5;
+}
+
+.natal-citizen {
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+}
+
+.natal-citizen__sprite {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.natal-citizen__body {
+  position: relative;
+  display: inline-flex;
+}
+
+.natal-citizen__body .walking-char__sprite--human {
+  width: 40px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.natal-citizen--tina .walking-char__sprite--human {
+  width: 48px;
+}
+
+.natal-citizen__pet svg {
+  width: 22px;
+  height: auto;
+  image-rendering: pixelated;
+}
+
+.natal-citizen__name {
+  font-size: 7px;
+  color: var(--snow);
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.natal-citizen--tina .natal-citizen__name {
+  color: var(--gold);
+}
+
+.natal-citizens__cta {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--pink);
+  font-weight: 700;
+  font-size: 0.88rem;
+}
+
+/* ── responsive ──────────────────────────────────────────── */
+@media (max-width: 860px) {
+  .natal-hero__grid,
+  .natal-agenda__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .natal-scene {
+    min-height: 300px;
+    border-right: none;
+    border-bottom: 1px solid var(--panel-border);
+  }
+
+  .natal-calc {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .natal-stats {
+    grid-template-columns: 1fr;
+  }
+
+  .natal-cal__cell {
+    min-height: 58px;
+    padding: 0.2rem;
+  }
+
+  .natal-chip__title {
+    display: none;
+  }
+
+  .natal-chip {
+    font-size: 0.58rem;
+  }
+
+  .natal-timeline__row {
+    grid-template-columns: 44px 32px 1fr;
+  }
+
+  .natal-timeline__status {
+    display: none;
+  }
+
+  /* tuck the gifts under the tree so they don't hit the cast */
+  .natal-scene__gifts {
+    right: 70px;
+    bottom: 18px;
+    z-index: 2;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .natal-snow,
+  .natal-lights__bulb,
+  .natal-tree__ornament,
+  .natal-gift--next,
+  .natal-live__dot {
+    animation: none !important;
+  }
+
+  .natal-snow {
+    display: none;
+  }
+}
